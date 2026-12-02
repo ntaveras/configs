@@ -1,0 +1,45 @@
+alias -g C='| pbcopy'           # macOS clipboard (use '| xclip -sel clip' on Linux)
+alias -g NE='2>/dev/null'       # Silence errors: find / -name "foo" NE
+
+alias -s {json,md,txt,yml,yaml}='code'  # Usage: ./config.json opens in VS Code
+
+alias reload='source ~/.zshrc'
+alias path='echo -e ${PATH//:/\\n}'
+
+setopt AUTO_CD              # Type a folder name (e.g. `Documents`) without typing `cd`
+setopt AUTO_PUSHD           # Keep a running stack of every directory you visit
+setopt PUSHD_IGNORE_DUPS    # Don't store duplicate folders in your directory stack
+setopt CORRECT              # Auto-suggest fixes when you mistype a command
+setopt HIST_IGNORE_ALL_DUPS # Prevent duplicate commands from cluttering your history
+setopt SHARE_HISTORY        # Share command history live across all open terminal tabs
+
+
+
+
+# Navigation
+alias - -='cd -' # Toggle between your current directory and you last visited directory.
+alias .='cd && ld' # Navigate to the user's $HOME path and display all directories in the there
+alias ..='cd .. && ld' # Navigate to the parent directory of your current location and display all directories in the there
+alias ...='cd ../.. && ld' # Navigate to the grandparent directory (two levels up) of your current location and display all directories in the there
+alias ....='cd ../../.. && ld' # Navigate to the greate-grandparent directory (three levels up) of your current location and display all directories in the there
+
+# Listing
+alias d='dirs -v | head -n 10' # List the last 10 visited directory including the one you're currently on
+alias l='ls -FG' 
+alias ll='l -alh'
+alias la='l -A'
+alias ld='l -d */'
+
+
+# macOS Utilities
+alias showfiles='defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder'
+alias hidefiles='defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder'
+alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
+alias reload='source ~/.zshrc'
+
+# Git Shortcuts
+alias gs='git status -sb'
+alias gaa='git add --all'
+alias gc='git commit -m'
+alias gp='git push'
+alias glog='git log --oneline --graph --decorate -n 15'
