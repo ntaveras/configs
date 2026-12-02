@@ -28,7 +28,7 @@ alias d='dirs -v | head -n 10' # List the last 10 visited directory including th
 alias l='ls -FG' 
 alias ll='l -alh'
 alias la='l -A'
-alias ld='l -d */'
+alias ld='l -R **/*' # List all sub-directories recursively
 
 
 # macOS Utilities
